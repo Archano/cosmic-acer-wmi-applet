@@ -21,7 +21,7 @@ Health mode is a fixed toggle implemented by the firmware. The limit (80%) canno
 
 
 - The primary source is the out-of-tree driver by Frederik Harwath: <https://github.com/frederik-h/acer-wmi-battery>. It provides `health_mode`and other info. This applet was developed against. It's available as `acer-wmi-battery-dkms` in the Arch User Repository, and in some distribution kernels.
-- 
+
 > **Compatibility note:** this applet needs the `health_mode` file at the path above. The mainline driver's userspace interface may differ from the out-of-tree one. That has **not** been tested here.
 
 Load the module and keep it loaded at boot:
