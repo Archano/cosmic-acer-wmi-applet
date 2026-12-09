@@ -106,3 +106,6 @@ The same unit contains a commented-out line to force a default mode at every boo
 
 - [`acer-wmi-battery`](https://github.com/frederik-h/acer-wmi-battery) by Frederik Harwath and the mainline version by Jelle van der Waa.
 - [libcosmic](https://github.com/pop-os/libcosmic) and the [COSMIC applet template](https://github.com/pop-os/cosmic-applet-template) by System76.
+
+## AI Disclosure
+Parts of the code were made with assistance from Claude.
