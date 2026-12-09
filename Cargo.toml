@@ -1,0 +1,22 @@
+[package]
+name = "cosmic-acer-wmi-applet"
+version = "0.1.0"
+edition = "2026"
+rust-version = "1.85"
+license = "GPL-3.0-only"
+description = "COSMIC panel applet to toggle the Acer battery health mode (80% charge limit) via the acer-wmi-battery dkms driver"
+repository = "https://github.com/Archano/cosmic-acer-wmi-applet"
+readme = "README.md"
+keywords = ["cosmic", "applet", "acer", "battery", "linux"]
+categories = ["os::linux-apis"]
+
+[dependencies]
+tokio = { version = "1", features = ["fs", "process", "io-util", "time"] }
+
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic.git"
+default-features = false
+features = ["applet", "applet-token", "tokio", "wayland", "winit"]
+
+[profile.release]
+lto = "thin"

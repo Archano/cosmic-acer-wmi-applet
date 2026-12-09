@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.Archano.CosmicExtAppletAcerBatteryHealth</id>
+  <name>Acer Battery Health</name>
+  <summary>Toggle the Acer battery health mode (charge limit) from the COSMIC panel</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="io.github.Archano">
+    <name>Archano</name>
+  </developer>
+  <description>
+    <p>
+      A COSMIC panel applet for Acer laptops that switches the firmware battery health mode
+      on and off. With health mode on, charging stops at about 80% to preserve the battery's
+      long-term capacity.
+    </p>
+    <p>
+      Requires the acer-wmi-battery kernel driver, which provides the health_mode sysfs file.
+      The popup also shows charge, power draw, temperature, battery wear and cycle count.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.Archano.CosmicExtAppletAcerBatteryHealth.desktop</launchable>
+  <url type="homepage">https://github.com/Archano/cosmic-acer-wmi-applet</url>
+  <url type="bugtracker">https://github.com/Archano/cosmic-acer-wmi-applet/issues</url>
+  <provides>
+    <binary>cosmic-ext-applet-acer-battery-health</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-09"/>
+  </releases>
+</component>

@@ -1,0 +1,25 @@
+# Optional. Lets members of the "wheel" group toggle health_mode without a
+# password prompt, and (optionally) forces a default mode at every boot.
+#
+# Install:  sudo install -Dm644 contrib/acer-battery-health-access.service \
+#               /etc/systemd/system/acer-battery-health-access.service
+#           sudo systemctl enable --now acer-battery-health-access.service
+#
+# The module must be loaded first (acer_wmi_battery). Make that happen at boot with:
+#   echo acer_wmi_battery | sudo tee /etc/modules-load.d/acer-wmi-battery.conf
+[Unit]
+Description=Allow wheel group to toggle Acer battery health mode
+After=systemd-modules-load.service
+ConditionPathExists=/sys/bus/wmi/drivers/acer-wmi-battery/health_mode
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/chgrp wheel /sys/bus/wmi/drivers/acer-wmi-battery/health_mode
+ExecStart=/usr/bin/chmod 0664 /sys/bus/wmi/drivers/acer-wmi-battery/health_mode
+# Uncomment to also enable the 80% limit on every boot (the setting may not
+# survive a reboot on every laptop):
+#ExecStart=/usr/bin/sh -c 'echo 1 > /sys/bus/wmi/drivers/acer-wmi-battery/health_mode'
+
+[Install]
+WantedBy=multi-user.target

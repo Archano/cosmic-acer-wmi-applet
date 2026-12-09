@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Acer Battery Health
+Comment=Toggle the Acer battery health mode (charge limit)
+Type=Application
+Icon=io.github.Archano.CosmicExtAppletAcerBatteryHealth
+Exec=cosmic-ext-applet-acer-battery-health
+Terminal=false
+Categories=COSMIC
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
